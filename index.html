@@ -745,6 +745,7 @@ viewer.ontouchend=e=>{let dx=vx-e.changedTouches[0].clientX;if(Math.abs(dx)>40&&
 const entry=$('#entry'),reply=$('#reply'),form=$('#guest'),statusText=$('#status')
 stage.inert=true
 history.scrollRestoration='manual';scrollTo(0,0)
+let autoTimer=setInterval(()=>{if($('#entry').hidden&&!menuBox.open&&!$('#reply').open)go(current+1)},5000);document.addEventListener('pointerdown',()=>{clearInterval(autoTimer);autoTimer=setInterval(()=>{if($('#entry').hidden&&!menuBox.open&&!$('#reply').open)go(current+1)},5000)});
 entry.onclick=()=>{
  if(entry.disabled)return
  entry.disabled=true
