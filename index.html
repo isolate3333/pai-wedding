@@ -1,32 +1,779 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>林小满 &amp; 陈一舟的婚礼邀请函（测试）</title>
-<meta name="description" content="微信转发测试页：能打开、卡片正常，即可上正式版。">
-<meta property="og:title" content="林小满 &amp; 陈一舟的婚礼邀请函">
-<meta property="og:description" content="诚邀您来搂席 · 测试页">
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>海风有信 · 韩旭畴 &amp; 吴小燕</title>
 <style>
-*{margin:0;box-sizing:border-box}
-body{font-family:"Songti SC","STSong","Noto Serif SC",serif;background:#f6f1e7;color:#2c2620}
-.hero{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 28px;background:linear-gradient(160deg,#f6f1e7,#e9dcc4 55%,#d9c39a)}
-.en{font-family:-apple-system,"PingFang SC",sans-serif;letter-spacing:.42em;font-size:11px;color:#8a7d6b;text-transform:uppercase}
-h1{margin-top:26px;font-size:40px;letter-spacing:.12em}
-.date{margin-top:20px;font-family:-apple-system,"PingFang SC",sans-serif;letter-spacing:.34em;font-size:13px}
-.rule{width:44px;height:1px;background:#b08d57;margin:28px auto}
-p{line-height:2;font-size:16px;color:#4a4136}
-.badge{margin-top:34px;border:1px solid #b08d57;color:#8a6d3f;border-radius:999px;padding:10px 26px;font-size:13px;letter-spacing:.24em}
-</style>
-</head>
-<body>
-<div class="hero">
-  <div class="en">Wedding Invitation</div>
-  <h1>林小满 &amp; 陈一舟</h1>
-  <div class="date">2027 · 01 · 17 星期日</div>
-  <div class="rule"></div>
-  <p>这是微信转发测试页（示例信息）<br>如果你能顺利打开这一页<br>说明这个域名在微信里不被拦截</p>
-  <div class="badge">测 试 页 · 示 例 信 息</div>
-</div>
-</body>
-</html>
+@font-face{font-family:'Cormorant Garamond';src:url(assets/fonts/CormorantGaramond-400.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Cormorant Garamond';src:url(assets/fonts/CormorantGaramond-400Italic.woff2) format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'Manrope';src:url(assets/fonts/Manrope-400.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Bodoni Moda';src:url(assets/fonts/BodoniModa-500.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Noto Sans SC';src:url(assets/fonts/NotoSansSC-400.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Noto Serif SC';src:url(assets/fonts/NotoSerifSC-400.woff2) format('woff2');font-weight:400;font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--ink:#25455b;--ivory:#f8f3e9;--gold:#d8c5a5;--en:'Cormorant Garamond','Noto Serif SC',serif;--number:'Bodoni Moda','Noto Serif SC';--sans:Manrope,'Noto Sans SC','Noto Serif SC',sans-serif}
+html{background:#1a242c;color:var(--ivory);scrollbar-width:none;overscroll-behavior:none}
+body{height:1000vh;font:400 16px 'Noto Serif SC',serif}
+::-webkit-scrollbar{display:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:1px solid;outline-offset:3px}
+button svg,svg{fill:none;stroke:currentColor;stroke-width:1.25}
+#stage{position:fixed;inset:0;overflow:hidden;user-select:none;touch-action:none;--u:min(1vw,.5625dvh);background:#b8cedd;isolation:isolate}
+#lens,#aura{position:absolute;inset:0;pointer-events:none}
+#lens{perspective:var(--r);pointer-events:auto;cursor:grab}
+#lens:active{cursor:grabbing}
+#ring,.wall{position:absolute;top:50%;left:50%;transform-style:preserve-3d}
+.wall{width:var(--w);height:var(--h);margin-left:calc(-.5 * var(--w));margin-top:calc(-.5 * var(--h));backface-visibility:hidden;container-type:inline-size}
+.pane,.passage,.reflect,.arch,.glass,.shade,.mask,.wall article{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden}
+.pane,.passage{inset:0 -1px;background:var(--ivory);box-shadow:inset 0 0 5cqw #48260455}
+.passage{background:none 100% 50%/201% 100%}
+.reverse .passage{transform:scaleX(-1)}
+.passage:before,.passage:after{content:"";position:absolute;inset:0 auto 0 0;width:10%;background:none 3.1% 52%/1570% 162%;box-shadow:1cqw 0 2cqw #2e211442}
+.passage:after{right:0;left:auto;transform:scaleX(-1)}
+.guard{position:absolute;inset:0 -1px;background:linear-gradient(90deg,#32241749,transparent 32%,transparent 68%,#32241749);pointer-events:none}
+.reflect{top:100%;bottom:auto;height:100%;transform:scaleY(-1);opacity:.75;filter:brightness(.68);pointer-events:none}
+.shade,.glass,.arch,.mask{pointer-events:none}
+.shade{background:linear-gradient(to bottom,#13171466,transparent 16%,transparent 64%,#0b18269c 89%,#091727de)}
+.glass{background:radial-gradient(ellipse at 17% 11%,#fff5ca50,transparent 30%);mix-blend-mode:screen}
+.wall article{font-size:3.5cqw;line-height:1.8;text-align:center;pointer-events:none;margin:auto;}
+article button{pointer-events:auto}
+.portrait{position:absolute;inset:0;display:block;width:100%;height:100%;overflow:hidden}
+.portrait img,.crop{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.portrait img{-webkit-user-drag:none}
+.haze{position:absolute;inset:0;pointer-events:none}
+h1,h2{font:400 15cqw/.85 var(--en);letter-spacing:-.048em}
+h3{font:400 6.2cqw/1.6 'Noto Serif SC';letter-spacing:.12em}
+.eyebrow,small{font:400 2.52cqw/1.5 var(--sans);letter-spacing:.32em;text-transform:uppercase}
+.date{font:500 3.8cqw/1.7 var(--number);letter-spacing:.09em}
+.caption{position:absolute;left:0;width:100%;bottom:15%}
+.hero .pane{background:#5492b3}
+.hero .sky{position:absolute;inset:0 0 50%;background:url(assets/images/hero/cover-veil.jpg) 60% 0/165% 550%;filter:saturate(.57) brightness(.86)}
+.hero .portrait{top:32%;height:63%;mask-image:linear-gradient(transparent,#000 17% 88%,transparent);background:#204669}
+.hero .portrait img{object-position:61% 50%;filter:saturate(.79)}
+.hero .arch{background:none center top/100% 100% no-repeat;transform-origin:50% 45%;filter:saturate(.72)}
+.hero .shade{background:linear-gradient(#190e0566,transparent 13%,#12385422 35%,transparent 45% 62%,#112534b8 84%,#111f2be6)}
+.hero h1{font-size:18.7cqw;line-height:.78;position:absolute;top:18.3%;width:100%;text-shadow:0 2px 18px #122e4a42}
+.hero h1 i{font-size:.96em;letter-spacing:-.055em;padding-left:4cqw}
+.hero .eyebrow{position:absolute;top:36.8%;width:100%;font-size:2.28cqw;letter-spacing:.42em}
+.hero .caption{bottom:13.7%;text-shadow:0 1px 7px #07131f6e}
+.hero h3{font-size:6.7cqw;letter-spacing:.09em;margin-bottom:1.1cqw}
+h3 i{font:italic 1.05em var(--en);color:#eddbb5;margin:0 2cqw}
+.hero p{font-size:3.15cqw;letter-spacing:.3em;margin-top:1.1cqw}
+.story .portrait{height:100%;background:#6f4c3b}
+.story .portrait img{object-position:55% center}
+.story .shade{background:linear-gradient(#3f281978,transparent 23%,transparent 56%,#271c1894 78%,#201515ee)}
+.story .caption{text-align:left;left:8%;bottom:17%}
+.story h2{font-size:16cqw;margin:2cqw 0 4cqw}
+.story p{letter-spacing:.14em}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:2cqw;font:500 3cqw var(--number)}
+.switch button,.side{width:11cqw;height:10cqw;display:grid;place-items:center}
+.switch button:first-child svg,.side#left svg{transform:scaleX(-1)}
+.switch svg{width:7cqw;height:4cqw}
+.switch small{font:400 2.8cqw var(--sans);letter-spacing:.11em}
+.story .switch{position:absolute;right:7%;bottom:25%;flex-direction:column}
+.gallery .pane{background:none 100% 0/201% 201%}
+.gallery .shade{background:linear-gradient(#1c140ead,#5c46325e 45%,#342c24b8 69%,#141b20)}
+.gallery .portrait{background:#e9e1d2;inset:22.5% 13% auto;width:74%;height:53%;box-shadow:0 0 0 .45cqw #fffaee,0 0 0 .7cqw #af9263,0 3cqw 9cqw #170e09aa}
+.gallery h2{position:absolute;top:11.7%;width:100%;font-size:13.5cqw}
+.gallery .caption{bottom:13%}
+.gallery .switch{margin:auto;width:46%}
+.gallery small:not(.switch small){letter-spacing:.12em;font-size:2.8cqw}
+.gallery .portrait img{transition:opacity .25s}
+.gallery .portrait.wide{inset:30% 4% auto;width:92%;height:37%}
+.calendar .pane{background:none right top/201% 100%}
+.calendar .shade{background:linear-gradient(#37220c61,transparent 14% 22%,#f4f0e9eb 38%,#f4f0e9f5 79%,#253748ce 96%)}
+.calendar article{color:var(--ink);padding-top:56cqw}
+.calendar h2{font-size:12cqw;margin:1.6cqw 0 4cqw}
+.calendar .date{font-size:5.3cqw;letter-spacing:.08em}
+#cal{display:grid;grid-template-columns:repeat(7,1fr);width:78%;margin:4cqw auto 3cqw;padding:2.5cqw 0;border-block:1px solid #b5a48c88;font:500 3.8cqw/1.54 var(--number)}
+#cal span:nth-child(-n+7){font:400 2.9cqw/2.1 'Noto Serif SC';color:#886a41}
+#cal span:nth-child(29){background:var(--ink);color:white;width:6cqw;justify-self:center;border-radius:50%}
+#clock{font:500 4.1cqw var(--number);letter-spacing:.1em}
+.sea .portrait img{object-position:44% center}
+.sea .pane{background:#719cb8}
+.sea .shade{background:linear-gradient(#03213960,transparent 37% 53%,#203c51bd 80%,#12283c)}
+.sea h2{position:absolute;top:16%;left:8%;font-size:16cqw;line-height:.79;text-align:left}
+.sea .caption{bottom:15.5%}
+.sea h3{font-size:6.7cqw}
+.actions{display:flex;justify-content:center;gap:4.2cqw;margin:4.5cqw 0 0}
+.actions button{border-bottom:1px solid #fff8e5a6;font:400 3.15cqw/2.2 var(--sans);letter-spacing:.08em}
+.invite .pane{background:none right top/201% 201%}
+.invite .shade{background:linear-gradient(#2c180d94,#2a201533,#35291daf)}
+.invite h2{position:absolute;top:22%;width:100%}
+#seal{position:absolute;inset:39% 9% auto;width:82%;aspect-ratio:1.45;background:linear-gradient(35deg,#f7f1e5 49.7%,transparent 50%) left bottom/52% 100% no-repeat,linear-gradient(-35deg,#f4ead9 49.7%,transparent 50%) right bottom/52% 100% no-repeat,#e2d6bf;box-shadow:0 4cqw 9cqw #3121117a,inset 0 0 0 1px #fdf4e5}
+#seal:before{content:'';position:absolute;inset:0;background:linear-gradient(175deg,#fffdf5,#eee3ce);clip-path:polygon(0 0,100% 0,100% 4%,50% 57%,0 4%)}
+#seal em{position:absolute;top:51%;left:50%;translate:-50% -50%;font:italic 6cqw/16cqw var(--en);width:16cqw;border-radius:49% 51% 48% 49%;color:#fce7be;background:#8b4132;box-shadow:0 .7cqw 1.4cqw #39191170,inset 0 0 1cqw #321308,inset .5cqw .5cqw .55cqw #ffb79a85;outline:1px solid #f6c4919c;outline-offset:-1.5cqw}
+#seal span{position:absolute;top:116%;left:0;width:100%;letter-spacing:.14em}
+#letter{position:absolute;inset:17% 7% auto;color:#354c5c;padding:10% 8%;text-align:left;background:linear-gradient(113deg,#fffdf7,#eee6d9 110%);box-shadow:0 2cqw 10cqw #2d170b77;outline:1px solid #b99d7085;outline-offset:-1.75cqw;transform-origin:50% 100%;font:400 3.72cqw/2 var(--sans)}
+#letter h2{font-size:12cqw;position:static;text-align:center;margin:2cqw 0 6cqw}
+#letter h3{text-align:center;font-size:4.6cqw;margin-top:6cqw}
+.east .pane{background:none left bottom/201% 201%}
+.east .shade{background:linear-gradient(#28100986,transparent 27%,transparent 63%,#461311ef 88%,#3b1413)}
+.east .portrait{inset:31% 15% auto;width:70%;height:41%;border-radius:50%;outline:.42cqw solid #ead1a4;outline-offset:.8cqw;box-shadow:0 1cqw 7cqw #45282088}
+.east .portrait img{object-position:50% 38%}
+.east h3{position:absolute;top:12%;right:17%;writing-mode:vertical-rl;font-size:5.1cqw;padding:4cqw 1.6cqw;background:#813730;letter-spacing:.25em;border:1px solid #d8c5a5}
+.east .caption{bottom:12.8%}
+.east h2{font-size:10.7cqw;margin:0 0 1.9cqw}
+.east .switch,.end .switch{margin:auto;width:40%}
+.end .portrait img{object-position:53% center}
+.end .shade{background:linear-gradient(#19284069,transparent 30% 53%,#34211ba3 73%,#19171ef2 96%)}
+.end .caption{bottom:13.3%;text-align:right;right:9%;width:auto;left:auto}
+.end h2{font-size:16.5cqw}
+.end .switch{margin-right:-1.4cqw}
+.end p{letter-spacing:.1em}
+#aura{background:linear-gradient(#080c1538,transparent 15% 82%,#040d19a8),radial-gradient(ellipse at center,transparent 49%,#150e0c30);z-index:1}
+header,footer{position:absolute;z-index:4;display:flex;align-items:center;left:0;width:100%;padding-inline:max(4vw,12px);color:#fffdf8;text-shadow:0 1px 10px #10203166;pointer-events:none}
+header{top:max(1.8%,env(safe-area-inset-top));height:calc(12 * var(--u));filter:drop-shadow(0 1px 4px #28160988)}
+header button,footer button,.scale{pointer-events:auto}
+header button{display:flex;width:max(40px,calc(10 * var(--u)));height:100%;align-items:center;justify-content:center}
+header svg{width:calc(6.2 * var(--u))}
+#motion{margin-left:auto}
+#motion svg{width:calc(8.5 * var(--u))}
+#motion text{fill:currentColor;stroke:none;font:12px Manrope;text-anchor:middle}
+#motion.on{color:#ffdf98}
+.mark{font:400 calc(8 * var(--u))/.9 var(--en);letter-spacing:-.22em;padding-right:.26em}
+.mark i{font-size:.84em;position:relative;top:.16em}
+header .mark{position:absolute;left:50%;transform:translateX(-50%)}
+#music{gap:calc(.85 * var(--u))}
+#music span{background:currentColor;height:29%;width:1.4px;border-radius:4px}
+#music span:nth-child(even){height:47%;animation-delay:-.22s}
+#music span:nth-child(3){height:18%;animation-delay:-.46s}
+#music.on span{animation-name:beat;animation-duration:.64s;animation-iteration-count:infinite;animation-direction:alternate}
+@keyframes beat{from{transform:scaleY(.4)}to{transform:scaleY(1.4)}}
+footer{bottom:max(1.4%,env(safe-area-inset-bottom));flex-direction:column}
+#next{display:flex;align-items:center;gap:calc(3.2 * var(--u));font:400 calc(3.3 * var(--u))/2.6 'Noto Serif SC';letter-spacing:.21em;padding-inline:15px}
+#next svg{height:calc(3.6 * var(--u));width:calc(10 * var(--u))}
+.scale{width:calc(81 * var(--u));display:flex;align-items:center;gap:calc(3 * var(--u));height:calc(7.5 * var(--u))}
+.scale button{font:500 calc(3.1 * var(--u)) var(--number);letter-spacing:.07em;min-width:8%}
+#marks{display:flex;flex:1;align-items:center;justify-content:space-between;position:relative}
+#marks button{position:relative;flex:1;height:calc(7 * var(--u));background:repeating-linear-gradient(90deg,#fff8 0 1px,transparent 1px 25%) left center/100% 12% no-repeat}
+#marks button:before{content:"";position:absolute;height:32%;top:34%;left:0;width:1px;background:#f4ead6}
+#marks button.active:before{height:65%;top:17%;background:#fff5ca;box-shadow:0 0 5px white;width:2px}
+#marks button:last-child{min-width:1px;flex:none;width:1px}
+.side{position:absolute;z-index:4;top:47%;width:64px;height:64px;border-radius:50%;border:1px solid #fff9;color:white;backdrop-filter:blur(10px);background:#16192117;transition:.4s}
+.side:hover{background:#fff3}
+.side svg{width:30px}
+#left{left:7%}#right{right:7%}
+@media(max-aspect-ratio:1/1){.side{display:none}}
+@media(min-aspect-ratio:1/1){#aura{background:linear-gradient(#20160657,transparent 13% 76%,#091420c4),linear-gradient(90deg,#2c1e116b,transparent 36% 64%,#2c1e116b)}}
+#cue{position:absolute;z-index:10;left:50%;transform:translateX(-50%);top:11%;font:400 13px var(--sans);white-space:nowrap;background:#182a37c9;color:white;padding:10px 20px;pointer-events:none;opacity:0}
+dialog{position:fixed;margin:auto;border:none;color:var(--ink);background:var(--ivory);text-align:center}
+dialog::backdrop{background:#0e1720dc;backdrop-filter:blur(12px)}
+dialog .close{position:absolute;right:8px;top:8px;width:45px;height:45px;font:30px var(--en);z-index:2}
+#directory{width:min(92vw,440px);padding:5vh 7vmin 4vh}
+#directory .mark{font-size:42px;margin-bottom:2.5vh}
+#directory p{margin-top:2.7vh;font:12px var(--sans)}
+#links button{display:flex;align-items:center;width:100%;gap:18px;height:min(7.5vh,60px);border-bottom:1px solid #c6b38b80;font-size:15px;letter-spacing:.14em}
+#links i{margin-left:auto;font:italic 20px var(--en);letter-spacing:0}
+#links b{font:500 13px var(--number);color:#99764c}
+#viewer{max-width:100%;max-height:100%;width:100%;height:100%;background:transparent;color:white}
+#viewer img{width:100%;height:84%;object-fit:contain;margin-top:6dvh}
+#vbar{display:flex;justify-content:center;align-items:center;gap:20px;font:15px var(--number)}
+#vbar button{padding:10px 25px}
+#vbar svg{width:34px}
+#vbar button:first-child{transform:rotate(180deg)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.hero .arch{background-size:107% 119%;background-position:37% 0}
+.hero h1{top:19.5%}
+.hero .eyebrow{top:37.6%}
+.hero .portrait img{object-position:65% 50%}
+.hero .shade{background:linear-gradient(#190e0570,transparent 14%,#12385422 35%,transparent 45% 63%,#132a40bd 82%,#111f2bcf)}
+.story .caption{bottom:15%}
+.story h2{font-size:14cqw}
+.story .switch{bottom:17%}
+@media(max-aspect-ratio:52/100){
+ .hero .portrait{top:34%;height:54%}
+ .hero .portrait img{object-position:64% 50%}
+ .hero .arch{background-size:119% 118%;background-position:38% top}
+ .hero .caption{bottom:16%}
+ .story .portrait img{object-position:54% center!important}
+}
+.end .switch{width:40cqw;margin-left:auto;margin-right:-1cqw}
+.end .caption{bottom:12.6%}
+.end .switch small{white-space:nowrap}
+.east .portrait{top:29.5%;height:40%}
+.east h3{top:10.6%}
+.east .caption{bottom:12%}
+.story .caption small{font-size:2.85cqw;letter-spacing:.12em}
+.story .caption{width:64%}
+@media(max-aspect-ratio:52/100){
+.wall article{width:96vw}
+.story .portrait img{object-position:54% center}
+.story .caption{left:4%}
+.sea h2{left:5%}
+.gallery .portrait{left:50%;transform:translateX(-50%);width:83vw}
+.gallery .portrait.wide{left:50%;width:90vw}
+.end .caption{right:4%}
+.east .portrait{width:80vw;left:50%;transform:translateX(-50%);height:80vw}
+#seal{top:40%}
+#letter{padding:8%}
+}
+@font-face{font-family:Editorial;src:url(assets/fonts/BodoniModa.ttf)}
+:root{--ivory:#f3efe7;--ink:#292522;--wine:#713d43;--gold:#c9b99a;--ash:#8c8176;--en:Editorial,'Noto Serif SC',serif;--number:Editorial,'Noto Serif SC',serif;--sans:Manrope,'Noto Serif SC',serif}
+html,#stage{background:#ded7cc;color:var(--ink)}
+#stage{width:min(100vw,56.25dvh);height:min(100dvh,177.7778vw);margin:auto;box-shadow:0 2vh 7vh #35271a30;container-type:inline-size}
+#lens{background:var(--ivory);perspective:none}
+#ring{inset:0;transform-style:flat}
+.wall{inset:0;margin:0;width:100%;height:100%;transform:none;overflow:hidden}
+.wall .pane{inset:0;background:var(--ivory);box-shadow:none}
+.wall article{width:100%;inset:0;color:var(--ink)}
+.bay,.guard,.arch,.sky,.shade,.side,.hero .eyebrow,#aura{display:none}
+.wall .portrait,.wall .portrait.wide{inset:auto;width:100%;height:40%;top:26%;left:0;outline:0;border:none;border-radius:0;box-shadow:none;transform:none;background:transparent}
+.wall .portrait img{object-fit:contain;object-position:center!important;filter:saturate(.85) contrast(.97);background:var(--ivory)}
+.pane:after,#entry:after{content:'';position:absolute;pointer-events:none;inset:0;background:url(assets/grain.svg);opacity:.08;mix-blend-mode:multiply}
+.glass{display:block;inset:-15%;background:linear-gradient(112deg,transparent 30%,#fff6d854 48%,transparent 57%);transform:translate(var(--x,0),var(--y,0));opacity:.46}
+.pane:before{position:absolute;content:'';inset:10.2% 6.5% 11.7%;border-block:1px solid var(--gold)}
+header,footer{padding:0 5%;color:var(--wine);filter:none;text-shadow:none}
+header{height:9cqw;top:2.9%}
+header .mark,#directory .mark{font-family:'Cormorant Garamond'}
+#music span{width:1px}
+#motion svg{width:7.6cqw}
+#motion.on{color:#9c7241}
+footer{bottom:1.45%;flex-direction:column}
+#next{font:400 3.4cqw/2.6 'Noto Serif SC';letter-spacing:.17em}
+#marks button{background:none}
+#marks{border-top:1px solid var(--gold);height:1px}
+#marks button:before{background:var(--ash);height:1cqw;top:3cqw}
+#marks button.active:before{background:var(--wine);height:2cqw;top:2.5cqw;box-shadow:none}
+.scale button{font-size:3cqw}
+h1,h2{font:400 11.6cqw/.99 Editorial;color:var(--wine);letter-spacing:-.065em}
+h1 i,h2 i,.mark i{font-family:'Cormorant Garamond';font-weight:400}
+h3 i{color:var(--wine);font-family:'Cormorant Garamond'}
+.wall .caption{position:absolute;inset:auto 6% 15%;width:auto;text-align:center;color:var(--ink);text-shadow:none}
+.hero h1{font:400 15cqw/1 Editorial;letter-spacing:-.074em;top:12.7%;text-shadow:none}
+.hero h1 i{display:block;font-size:13cqw;margin:-1cqw auto 0;padding-left:14cqw;line-height:.93}
+.hero .portrait{top:30%;height:37.56%}
+.hero h3{font-size:6.8cqw;letter-spacing:.11em}
+.hero .date{font-size:3.65cqw}
+.hero p{color:var(--wine);font-size:2.9cqw}
+.story .portrait{top:30.5%;height:37.55%}
+.story .caption{top:13.2%;text-align:left;left:7%}
+.story .caption small{letter-spacing:.2em;font-size:2.7cqw;color:#796553}
+.story h2{font-size:14cqw;margin-top:1.4cqw}
+.story h2 br{display:none}
+.story h2 i{margin-left:3cqw}
+.story #line{position:absolute;top:103cqw;left:0;font-size:3.5cqw}
+.wall .switch{position:absolute;flex-direction:row;align-items:center;width:39%;height:8cqw;bottom:0;right:0;color:var(--wine);margin:0;gap:0}
+.switch small{white-space:nowrap;font-size:2.55cqw}
+.story .switch{bottom:15%;right:5%;width:39%}
+.gallery h2{top:13%;font-size:11.5cqw}
+.gallery .portrait{top:23%;width:68%;left:16%;height:55%}
+.gallery .portrait.wide{top:29%;height:38%}
+.gallery .caption{bottom:13.5%;display:flex;align-items:center;height:9cqw}
+.gallery small:not(.switch small){letter-spacing:0;font-size:2.75cqw}
+.calendar article{padding:35cqw 0 0}
+.calendar h2{font-size:11cqw}
+.calendar .date{font-size:7.6cqw;line-height:1.5;margin:5cqw 0 0}
+#cal{margin:8cqw auto 7cqw;line-height:1.84}
+#cal span:nth-child(29){width:7cqw;background:var(--wine)}
+#clock{font:400 5.25cqw var(--number);color:var(--wine)}
+.sea h2{font-size:13cqw;top:14%;left:6%}
+.sea h2 br{display:none}
+.sea h2 i+i{margin-left:2cqw}
+.sea .portrait{top:24%;height:37.55%}
+.sea .caption{bottom:15%}
+.sea h3{color:var(--wine);margin-bottom:1.3cqw}
+.actions button{border-color:var(--gold);color:var(--wine);font-size:3.38cqw}
+.invite h2{top:20%;font-size:15cqw}
+#seal{box-shadow:0 3cqw 6cqw #5036222e;top:36%}
+#seal em{font-family:'Cormorant Garamond';background:var(--wine)}
+#seal span{color:var(--wine)}
+#letter{background:#fcf8ee;color:var(--ink);box-shadow:0 3cqw 8cqw #51381822;outline:none;font:3.8cqw/2 var(--sans)}
+#letter h2{position:static;font-size:14cqw}
+.east .pane{background:var(--wine)}
+.east .portrait{top:15%;height:60%;width:71%;left:6%}
+.east .portrait img{background:transparent}
+.east h3{right:6%;top:16%;background:none;border:none;font-size:6cqw;padding:0;color:var(--ivory)}
+.east .caption{bottom:14%;text-align:left;color:var(--ivory)}
+.east h2{font-size:8.6cqw;color:inherit}
+.east .switch{color:inherit}
+#stage[data-index="8"] :is(header,footer){color:var(--ivory)}
+.end .portrait{top:13%;height:57%;width:67.5%;left:16.25%}
+.end .caption{text-align:left;bottom:14%}
+.end .caption h2{font-size:11cqw}
+.end .caption h3{position:absolute;right:0;top:.7cqw;font-size:4.4cqw}
+.end .caption p{font-size:2.86cqw;margin-top:1.7cqw}
+.end .switch{bottom:0}
+#entry{position:fixed;inset:0;margin:auto;height:min(100dvh,177.7778vw);width:min(100vw,56.25dvh);overflow:hidden;z-index:30;container-type:inline-size;isolation:isolate;background:#2b312c;color:#fff6e3;touch-action:none}
+#entry img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;filter:saturate(.72) sepia(.16);pointer-events:none}
+#entry .film{position:absolute;inset:0;background:radial-gradient(ellipse 49% 46% at 50% 51%,transparent 48%,#24160b24 78%,#21160763),linear-gradient(#17120e46,transparent 48% 62%,#201910a8);pointer-events:none}
+#entry .light{position:absolute;inset:-10%;background:radial-gradient(ellipse at 24% 16%,#ffe59a5c,transparent 38%);mix-blend-mode:screen}
+#entry b{position:absolute;top:7%;width:100%;left:0;letter-spacing:.36em;font:2.65cqw Manrope;letter-spacing:.34em}
+#entry strong{position:absolute;top:17%;left:0;width:100%;font:11.4cqw/.97 Editorial;letter-spacing:-.07em;text-shadow:0 1px 15px #14212050}
+#entry strong i{font:italic 13cqw/.91 'Cormorant Garamond';display:block}
+#entry span{position:absolute;bottom:11%;width:100%;left:0;font:5.8cqw 'Noto Serif SC';letter-spacing:.1em}
+#entry small{position:absolute;bottom:5.4%;left:0;width:100%;font:3.2cqw 'Noto Serif SC';letter-spacing:.24em}
+#reply{padding:6vh 7%;width:min(92vw,440px);max-height:90dvh;text-align:left;overscroll-behavior:contain}
+#reply h2{font:italic 44px 'Cormorant Garamond';margin-bottom:20px}
+#reply label{display:block;margin-top:12px;font-size:14px}
+#reply input,#reply select,#reply textarea{width:100%;background:transparent;border:none;border-bottom:1px solid var(--gold);font:16px/1.6 var(--sans);padding:8px 0;color:var(--ink);border-radius:0}
+#reply p{font-size:13px;line-height:1.7;margin:13px 0}
+#reply .send{background:var(--wine);color:var(--ivory);width:100%;padding:12px}
+#reply .store{display:block;width:100%;font-size:14px;margin-top:14px}
+#replyLink{position:absolute;right:7%;bottom:15%;font-size:3.4cqw;border-bottom:1px solid var(--gold);color:var(--wine)}
+.invite #replyLink{right:0;left:0;margin:auto;width:36%}
+#directory{overflow:auto}
+#links button{height:min(6.3vh,50px)}
+#reply .close{top:0}
+@media(prefers-reduced-motion:no-preference){#entry .light{animation:fall 7s alternate ease-in-out infinite}@keyframes fall{to{transform:translate(9%,6%);opacity:.55}}}
+.hero .portrait{mask-image:none}
+.sea h2 i:last-child{margin-left:2.6cqw}
+#reply{padding:4vh 6%;max-height:94dvh}
+#reply h2{font-size:37px;margin-bottom:10px}
+#reply input,#reply select,#reply textarea{padding:5px 0}
+#reply textarea{height:10vh}
+#reply label{margin-top:8px}
+#reply .store{margin-top:10px}
+#reply p{margin:9px 0}
+#letter{text-wrap:pretty}
+#letter h2{letter-spacing:-.045em}
+#entry .film{background:radial-gradient(ellipse 48% 48% at 50% 51%,transparent 51%,#24160b24 78%,#21160766),linear-gradient(#17120e52,transparent 46% 65%,#2019109e)}
+#entry img{filter:saturate(.82) sepia(.12)}
+#stage{background:#f3efe7}
+#links button:last-child{color:var(--wine)}
+@media(min-aspect-ratio:1/1){#reply{padding:32px}#directory{padding-inline:38px}}
+@font-face{font-family:Vibes;src:url(assets/fonts/GreatVibes.ttf)}
+:root{--wine:#244964;--ink:#22445e;--paper:#fffaf0;--sky:#a9d6ee;--gold:#d3b88b;--ivory:#fffaf0}
+html,#stage{background:#d5e8f0}
+#stage{box-shadow:0 1vh 7vh #42677a36}
+#lens{background:var(--sky)}
+.wall .pane,.east .pane{background:linear-gradient(165deg,#84bde1,#c8e6f4 57%,#90c3df)}
+.wall .pane:before{inset:0;background:url(assets/images/gallery/gallery-01-arch-portrait.jpg) center 7%/100% auto;opacity:.28;mask-image:linear-gradient(#000 0%,#000 28%,transparent 60%);border:0}
+.wall .pane:after{opacity:.14;z-index:3}
+#stage header,#stage footer,#stage[data-index="8"] :is(header,footer){color:#1e425e}
+#stage header{top:1.4%;height:9cqw;padding:0 4%}
+#stage header .mark{font-size:6.3cqw}
+header:after{content:'';position:absolute;bottom:-1.3cqw;left:6%;width:88%;border-bottom:1px solid currentColor;opacity:.46}
+footer{bottom:.6%}
+#next{font-size:3.1cqw}
+#marks,#marks button:before{border-color:currentColor}
+#marks button:before{background:currentColor}
+.folio{position:absolute;top:8.3%;width:88%;left:6%;display:flex;justify-content:space-between;font:2.15cqw var(--number);letter-spacing:.1em;pointer-events:none}
+.wall h2,.wall h2 i,.wall .caption h2{font:400 10.6cqw/1.1 Editorial;letter-spacing:-.07em;color:var(--wine)}
+.wall h2 i,.wall .caption h2 i{font:400 13.5cqw/.9 Vibes;letter-spacing:0}
+.wall .caption{color:var(--ink);bottom:13%}
+.wall article{z-index:4}
+.sub{position:absolute;top:20%;width:100%;font-size:3.8cqw;letter-spacing:.36em;text-align:center;pointer-events:none}
+.wall .print,.mapprint{position:absolute;box-shadow:0 1cqw 3cqw #31546a36;color:var(--wine);background:var(--paper);padding:1.1cqw;z-index:3}
+.print img,.mapprint img{display:block;width:100%;pointer-events:none}
+.print i{font:4.1cqw/1.4 Vibes}
+.hero .pane{background:#7bbbea url(assets/images/gallery/gallery-01-arch-portrait.jpg) center top/cover}
+.hero .pane:before{background:linear-gradient(#62a7d7ad,#edf3ef4a 48%,#539ac1a8 75%,#275f85f0);opacity:1;mask:none}
+.hero .shade{display:block;inset:60% 0 0;background:linear-gradient(transparent,#326d93dc 52%,#26577d)}
+.hero h1{top:12.3%;font:11.1cqw/.95 Editorial;letter-spacing:-.065em;color:#143c59}
+.hero h1 i{display:inline;font:15cqw/1 Vibes;letter-spacing:0;padding:0;margin:0}
+.hero h1 i:nth-child(2){font-size:10cqw}
+.tag,.script{position:absolute;top:21%;width:100%;font-size:6.1cqw;letter-spacing:.27em;padding-left:.27em}
+.script{top:27.1%;font:2.1cqw Manrope;letter-spacing:.28em}
+.hero .portrait{inset:32% auto auto 15%;height:38%;width:70%;clip-path:url(#archway);background:var(--paper);padding:0;z-index:2}
+.hero .portrait img{width:97%;height:96%;position:absolute;top:2.4%;left:1.5%;clip-path:url(#archway);object-fit:cover;object-position:62% 49%!important}
+.hero .caption,.hero .caption i,.hero p,#stage[data-index="0"] footer,#stage[data-index="9"] footer{color:var(--paper)}
+.hero .caption{bottom:12.8%}
+.hero h3{font-size:6.15cqw}
+.hero p{margin:0;font-size:2.96cqw}
+.story .pane:before,.calendar .pane:before,.invite .pane:before{background:url(assets/images/12-rock-wide.jpg) center bottom/auto 55% no-repeat;mask-image:linear-gradient(transparent 45%,black 96%);opacity:.38}
+.story .caption{inset:11.7% 0 auto;text-align:center;width:100%}
+.story .caption small{position:absolute;top:14.6cqw;left:0;width:100%;font:3.7cqw 'Noto Serif SC';letter-spacing:.35em;color:var(--ink)}
+.story h2{margin:0}
+.story h2 i{margin-left:1.5cqw}
+.story .portrait{inset:24.7% 8% auto;width:84%;height:53%;background:var(--paper);box-shadow:0 2cqw 6cqw #23475d26;padding:2.9cqw}
+.story .portrait img{height:auto;position:absolute;left:3cqw;top:3cqw;width:78cqw}
+.story .kiss{width:29%;right:12%;top:58%;padding:0;box-shadow:none}
+.story .kiss i{display:none}
+.story #line{top:88cqw;width:43%;left:13%;text-align:left;letter-spacing:.08em;font-size:3.55cqw}
+.story #line:after{content:'Beyond the Tide';display:block;font:5cqw Vibes;margin-top:3cqw}
+.story .switch{bottom:13%;right:29%;width:42%}
+.gallery h2,.sea h2,.calendar h2,.invite #forYou{position:absolute;top:12%;left:0;width:100%;text-align:center;font-size:10.8cqw;margin:0}
+.gallery .portrait{top:25.5%;width:63%;height:52%;left:18.5%;border:.95cqw solid var(--paper);border-radius:40cqw 40cqw 0 0;box-shadow:0 1cqw 4cqw #183d5e47;background:var(--paper)}
+.gallery .portrait img{object-fit:cover}
+.gallery .portrait.wide{top:32%;height:33%;width:86%;left:7%;border-radius:0}
+.gallery .portrait.wide img{object-fit:contain}
+.gallery .leftpic{width:32%;left:5%;top:59%;rotate:-6deg}
+.gallery .rightpic{width:23%;right:5%;top:53%;rotate:6deg}
+.gallery:has(.wide) .print{display:none}
+.gallery .caption{bottom:12.6%}
+.gallery .switch small,.east .switch small{white-space:nowrap}
+.calendar article{padding:0}
+.day{position:absolute;width:83%;height:53%;top:25%;left:8.5%;padding-left:5%;text-align:left;font:17cqw Editorial;background:var(--paper);color:#5397b9;box-shadow:0 2cqw 8cqw #27496923}
+.calendar .date{position:relative;height:0;margin:0;top:28%;padding-left:13%;font-size:4.6cqw}
+.calendar .date:after{content:'星期日　·　17:30 开席';display:block;font:3cqw 'Noto Serif SC';letter-spacing:.06em}
+.calendar article{font-size:0}
+#cal{position:absolute;top:39%;left:13%;width:74%;margin:0;padding:1.6cqw 0;font-size:3.55cqw;line-height:1.68;border-color:#9fbbcb}
+#cal span:nth-child(29){width:6cqw;background:#457c9d}
+#clock{position:absolute;bottom:14%;left:0;width:100%;font-size:4.3cqw}
+.calendar .dateprint{display:none}
+.sea .portrait{top:26%;left:7%;width:86%;height:34%;background:var(--paper);padding:1.85cqw}
+.sea .caption{bottom:14%;text-align:left;left:9%}
+.sea .caption h3{font-size:5.7cqw}
+.sea .actions{margin-top:2cqw;justify-content:flex-start}
+.sea .actions button{border-color:var(--wine)}
+.sea .veilprint{display:none}
+.mapprint{width:28%;right:7%;top:53%}
+#seal{top:33%;box-shadow:0 3cqw 9cqw #24476436}
+#seal em{background:#44789a;font:5.6cqw/16cqw Vibes}
+.invite .letterprint{display:none}
+.invite:has(#seal[hidden]) .sub{display:none}
+#letter{top:14%;background:var(--paper);outline:1px solid #b4ccd1}
+#letter h2{font:12cqw Vibes}
+#replyLink{bottom:14%}
+.east .portrait{top:13%;width:66%;height:58%;left:7%;clip-path:url(#archway);background:var(--paper)}
+.east h3{font-size:6cqw;color:var(--wine);top:16%;right:9%}
+.east .redprint{right:7%;top:52%;width:33%;rotate:4deg}
+.east .caption{color:var(--wine)}
+.east .caption h2{font:10cqw Vibes}
+.east .switch{color:var(--wine)}
+.end .portrait{top:0;left:0;width:100%;height:100%}
+.end .portrait img{object-fit:cover}
+.end .shade{display:block;background:linear-gradient(#183e5eaa,transparent 29% 53%,#173f61cf 88%,#143c5c)}
+.end .folio,.end .caption,.end .switch,#stage[data-index="9"] header{color:var(--paper)}
+.end .caption h2{color:var(--paper);font:15cqw Vibes}
+.end .caption h3{top:5cqw}
+#entry strong i{font:15cqw Vibes}
+#entry img{filter:saturate(.9)}
+#entry .film{background:linear-gradient(#17395385,transparent 57%,#163d5fc9)}
+#entry .light{background:radial-gradient(ellipse at 20% 20%,#ceecff80,transparent 46%)}
+#entry{color:var(--paper)}
+@media(prefers-reduced-motion:no-preference){.wall[aria-hidden="false"] .glass{animation:sunlight 7s ease-in-out infinite alternate}@keyframes sunlight{to{translate:25% 0;opacity:.23}}}
+.hero .pane{background:#81c2e8}
+.hero .pane:before{background:linear-gradient(#8ec9ef3b,#edf3ef4a 47%,#539ac1d1 63%,#437fa8 68%),url(assets/images/gallery/gallery-01-arch-portrait.jpg) center top/cover}
+.hero .shade{background:linear-gradient(transparent,#336b90 38%,#26577d)}
+.wall:not(.hero) .pane:before{background-position:center top}
+.wall:is(.invite,.story,.calendar) .pane:before{background-position:center bottom}
+.gallery .leftpic{top:65%;width:28%;left:4%;rotate:-3deg}
+.gallery .rightpic{top:59%;width:21%;right:4%;rotate:3deg}
+.gallery .portrait{height:51%}
+.calendar .day{height:49%}
+#cal{line-height:1.88}
+#clock{bottom:15.8%}
+.end .caption h2 i{color:var(--paper);font-size:15cqw}
+.end .shade{background:linear-gradient(#173957aa,transparent 29% 54%,#153853de 80%,#143c5c)}
+.wall .portrait{overflow:hidden}
+.hero .caption{bottom:12.3%}
+.gallery:has(.wide) .portrait.wide{left:7%;translate:none}
+@media(max-aspect-ratio:52/100){
+.gallery .portrait,.east .portrait{transform:none}
+}
+
+.note .pane:before{background:url(assets/images/story/story-01-beach-walk.jpg) center bottom/100% auto no-repeat;opacity:.42;mask-image:linear-gradient(transparent 61%,black 100%)}
+.note .sheetpage{position:absolute;inset:13% 6% 15%;background:#fffaf1;padding:6.8cqw 7cqw;text-align:left;box-shadow:0 2cqw 5cqw #34566b26;font:3.88cqw/1.85 'Noto Serif SC';text-wrap:pretty}
+.note .smallcap{font:2.3cqw Manrope;letter-spacing:.14em;border-bottom:1px solid #abc0cb;padding-bottom:3cqw;color:#45667b}
+.note .sheetpage h2{font:600 5.35cqw/1.5 'Noto Serif SC';margin:4.6cqw 0 5cqw;letter-spacing:.045em}
+.note p{margin-bottom:3.4cqw}
+.signed{font:10cqw/1.3 Vibes;text-align:right;margin-top:5cqw}
+.signnames{text-align:right;font-size:3.65cqw;letter-spacing:.08em}
+#links button{height:min(5.8dvh,49px)}
+#directory{padding:3.5dvh 6vmin}
+#links i{font-size:17px}
+#links button{gap:10px}
+#stage[data-index="6"] footer,#stage[data-index="7"] footer{background:linear-gradient(transparent,#d2ebfaee);bottom:0}
+</style><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta name="description" content="韩旭畴与吴小燕诚邀您见证我们的婚礼 · 2027年1月17日"><meta property="og:title" content="海风有信 · 韩旭畴与吴小燕的婚礼邀请函"></head>
+<body><svg width="0" height="0" style="position:fixed"><defs><clipPath id="archway" clipPathUnits="objectBoundingBox"><path d="M0 1V.33H.035 Q.018 .219 .119 .205 Q.118 .11 .256 .107 Q.28 .052 .411 .05 Q.475 .04 .5 0 Q.525 .04 .589 .05 Q.72 .052 .744 .107 Q.882 .11 .881 .205 Q.982 .219 .965 .33 H1 V1 Z"/></clipPath></defs></svg><button id="entry" aria-label="点击树洞开启邀请函"><img src="assets/images/01-hero-scene.jpg" alt="树荫下的头纱合影"><div class="film"></div><div class="light"></div><b>THE WEDDING OF</b><strong>Beyond<i>the Tide</i></strong><span>韩旭畴　&amp;　吴小燕</span><small>轻触开启　↓</small></button>
+<dialog id="reply"><button class="close" aria-label="关闭">×</button><h2>Réponse</h2>
+<form id="guest"><label>姓名<input required name="guest" maxlength="35" autocomplete="name"></label>
+<label>赴宴确认<select name="attend"><option>如约出席</option><option>无法出席</option><option>待定</option><option>只送祝福</option></select></label>
+<label>出席人数（含本人）<input type="number" name="people" value="1" min="1" step="1" required></label>
+<label>宾客祝福<textarea rows="3" maxlength="400" name="wish"></textarea></label>
+<p id="status">回执仅保存在本机。请分享或复制后发给新人。</p>
+<button class="send" type="submit">分享或复制回执</button><button class="store" type="button">只保存到本机</button></form></dialog>
+
+<main id="stage">
+ <div id="lens"><div id="ring"></div></div>
+ <div id="aura"></div>
+ <header>
+  <button id="menu" aria-label="章节目录"><svg viewBox="0 0 32 20"><path d="M1 5h30M1 14h21"/></svg></button>
+  <div class="mark">H<i>W</i></div>
+  <button id="motion" aria-label="开启体感视差" title="体感视差"><svg viewBox="0 0 38 35"><path d="M8 14C-3 17 0 25 19 25s22-8 11-11 M15 21l5 4-5 4"/><path d="M14 20V3H25V20M17 16h5" /></svg></button>
+  <button id="music" aria-label="播放音乐"><span></span><span></span><span></span><span></span><span></span></button>
+ </header>
+ <div id="cue" role="status"></div>
+ <footer>
+   <button id="next"></button>
+   <div class="scale"><button id="prev" aria-label="上一章">01</button><div id="marks"></div><button id="ahead" aria-label="下一章">10</button></div>
+ </footer>
+ <button id="left" class="side" aria-label="上一章"></button><button id="right" class="side" aria-label="下一章"></button>
+</main>
+<dialog id="directory"><button class="close" aria-label="关闭">×</button><div class="mark">H<i>W</i></div><div id="links"></div><p>左右滑动翻页　·　点照片放大</p></dialog>
+<dialog id="viewer"><button class="close" aria-label="关闭">×</button><img alt="婚礼影像"><div id="vbar"></div></dialog>
+<audio id="bgm" preload="auto" src="assets/audio/exchange-of-life.m4a"></audio>
+<script src="assets/js/gsap.min.js"></script><script src="assets/js/ScrollTrigger.min.js"></script>
+<script>
+const photos=[
+  "assets/images/01-hero-scene.jpg",
+  "assets/images/02-cover-veil.jpg",
+  "assets/images/03-arch-kiss.jpg",
+  "assets/images/04-oriental-red.jpg",
+  "assets/images/05-rock-veil.jpg",
+  "assets/images/06-oriental-blue.jpg",
+  "assets/images/07-sparkler-sea.jpg",
+  "assets/images/08-walk-sunset.jpg",
+  "assets/images/09-shadow.jpg",
+  "assets/images/10-sparkler-night.jpg",
+  "assets/images/11-arch-gate.jpg",
+  "assets/images/12-rock-wide.jpg",
+  "assets/images/destination/destination-01-bride-sea.jpg",
+  "assets/images/forever/forever-01-sparkler-portrait.jpg",
+  "assets/images/forever/forever-02-sparkler.jpg",
+  "assets/images/gallery/gallery-01-arch-portrait.jpg",
+  "assets/images/gallery/gallery-02-bride-rocks.jpg",
+  "assets/images/hero/cover-veil.jpg",
+  "assets/images/hero/hero-scene.webp",
+  "assets/images/oriental/oriental-01-red.jpg",
+  "assets/images/oriental/oriental-02-teal-portrait.jpg",
+  "assets/images/story/story-01-beach-walk.jpg",
+  "assets/images/story/story-02-shadow.jpg",
+  "assets/images/story/story-03-arch-kiss.jpg"
+]
+const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s))
+const ring=$('#ring'),stage=$('#stage'),lens=$('#lens'),song=$('#bgm'),menuBox=$('#directory'),viewer=$('#viewer')
+const arrow='<svg viewBox="0 0 44 14"><path d="M0 7H42L34 1M42 7L34 13"/></svg>'
+const names=['海风有信','爱情长廊','婚礼影像','良辰有约','富宅村见','邀请函','写给你','相聚时','喜上眉梢','余生有光'],titles=['Beyond the Tide','Our Story','The Gallery','Save the Date','By the Sea','Invitation','Dear You','A Toast','Ever Yours','Forever']
+const groups=[[17],[21,22,23],[15,23,22,16,17,14,13,20,19,21],[],[12],[],[],[],[20,19],[13,14]],indices=Array(10).fill(0)
+const pad=n=>String(n).padStart(2,'0'),mod=n=>(n%10+10)%10,clamp=(n,a,b)=>Math.max(a,Math.min(b,n))
+const address='海南省文昌市锦山镇富宅村',couple='韩旭畴 <i>&amp;</i> 吴小燕'
+const sw='<div class="switch"><button aria-label="上一张">'+arrow+'</button><small></small><button aria-label="下一张">'+arrow+'</button></div>'
+const scenes=[
+ ['hero','<div class="sky"></div>','<div class="arch"></div>', '<h1><i>B</i>eyond <i>the</i> Tide</h1><div class="tag">海风有信</div><div class="script">THE WEDDING INVITATION</div><div class="eyebrow">The Wedding of</div><div class="caption"><h3>'+couple+'</h3><div class="date">2027 . 01 . 17　/　17:30</div><p>海风有信，喜乐相逢</p></div>'],
+ ['story','','','<div class="caption"><small>爱情长廊</small><h2>Our <i>Story</i></h2><p id="line"></p></div>'+sw],
+ ['gallery','','','<h2><i>Gallery</i></h2><div class="caption">'+sw+'<small>点照片放大　·　左右滑动看照片</small></div>'],
+ ['calendar','','','<h2>Save the Date</h2><div class="day">17</div><div class="date">2027 . 01 . 17</div>星期日　·　17:30 开席<div id="cal"></div><div id="clock"></div>'],
+ ['sea','','','<h2>Hainan</h2><div class="caption"><h3>富宅村见</h3>'+address+'<div class="actions"><button id="guide">地址图</button><button id="copy">复制地址</button><button id="map">打开地图导航 ↗</button></div></div>'],
+ ['invite','','','<h2 id="forYou"><i>Invitation</i></h2><button id="seal"><em>HW</em><span>点信封，打开邀请函</span></button><div id="letter" hidden><h2><i>Invitation</i></h2>亲爱的家人朋友：<br>谨定于 2027 年 1 月 17 日（星期日）17:30，在'+address+'举行婚礼。<br>诚邀您拨冗莅临，与我们一起见证这一天。海风有信，喜乐相逢，期待与您相见。<h3>韩旭畴 &amp; 吴小燕</h3></div><button id="replyLink">赴宴与祝福</button>'],
+ ['note first','','','<div class="sheetpage"><div class="smallcap">01　 /　 02　　 A LETTER TO YOU</div><h2>比起盛大的仪式，<br>我们更在意与你分享。</h2><p>亲爱的家人、朋友：</p><p>一路走来，我们收到了许多善意、关心与祝福。</p><p>有些陪伴藏在日常里，有些关怀记在心底，有些珍贵的情谊，即使不常见面，也从未因此疏远。</p><p>婚礼这一天，因为有你，才会更加圆满。</p></div>'],
+ ['note second','','','<div class="sheetpage"><div class="smallcap">02　 /　 02　　 A LETTER TO YOU</div><h2>相聚时</h2><p>希望你能暂时放下忙碌，带着轻松愉快的心情赴约。</p><p>不必准备太多，只要带上笑容就好。</p><p>让我们一起举杯，为爱情，为相聚，也为每一个值得庆祝的明天。</p><div class="signed">With love</div><div class="signnames">韩旭畴　&amp;　吴小燕</div></div>'],
+ ['east','','','<h3>喜上眉梢</h3><div class="caption"><h2><i>Ever Yours</i></h2>一袭锦衣，一生一世。'+sw+'</div>'],
+ ['end','','','<div class="caption"><h2><i>Forever</i></h2><h3>余生有光</h3><p>往后每一个平凡的日子，<br>都想与你一起，慢慢发光。</p>'+sw+'</div>']
+]
+for(let i=0;i<10;i++){
+ const [kind,bg,front,copy]=scenes[i],pic=groups[i].length?'<button class="portrait" aria-label="放大照片"><img alt="韩旭畴与吴小燕婚礼影像" draggable="false"></button>':''
+ ring.insertAdjacentHTML('beforeend','<section class="wall '+kind+'"><div class="pane">'+bg+(i==2||i==6?'':pic)+front+'<div class="glass"></div><div class="shade"></div>'+(i==2||i==6?pic:'')+'<article>'+copy+'</article></div></section><div class="wall bay '+(i%2?'reverse':'')+'"><div class="passage"></div><div class="guard"></div></div>')
+ $('#links').insertAdjacentHTML('beforeend','<button><b>'+pad(i+1)+'</b>'+names[i]+'<i>'+titles[i]+'</i></button>')
+ $('#marks').insertAdjacentHTML('beforeend','<button aria-label="'+names[i]+'"></button>')
+}
+const walls=$$('.wall'),panels=$$('section'),reduced=matchMedia('(prefers-reduced-motion:reduce)').matches
+let current=0,pos=0,drag=null,jump=null,focus=0,viewIndex=0
+function photo(i,step=0){
+ const a=groups[i],root=panels[i],pic=root.querySelector('.portrait'),img=pic.querySelector('img'),k=indices[i]=(indices[i]+step+a.length)%a.length
+ const id=a[k];img.src=photos[id]
+ if(i===2)pic.classList.toggle('wide',![15,20,13].includes(id))
+ if(i===1){$('#line').textContent=['海边，牵手走过潮汐。','影子，先替我们相拥。','2027.01.17　我们在海南文昌，等你来。'][k];img.style.objectPosition=([55,74,51][k])+'% center'}
+ if(i===8)img.style.objectPosition=k?'center 48%':'center 38%'
+ if(a.length>1)root.querySelector('.switch small').textContent=pad(k+1)+'　/　'+pad(a.length)
+ if(step&&!reduced)gsap.fromTo(img,{scale:1.08,opacity:.36},{scale:1,opacity:1,duration:.7,ease:'power2.out',overwrite:true})
+}
+function show(i,step=0){
+ viewIndex=i
+ if(step)photo(i,step)
+ viewer.querySelector('img').src=i<0?'assets/map.jpg':photos[groups[i][indices[i]]]
+ $('#vbar').innerHTML=i>=0&&groups[i].length>1?'<button aria-label="上一张">'+arrow+'</button>'+pad(indices[i]+1)+' / '+pad(groups[i].length)+'<button aria-label="下一张">'+arrow+'</button>':''
+ $$('#vbar button').forEach((b,j)=>b.onclick=()=>show(i,j?1:-1))
+ if(!viewer.open)viewer.showModal()
+}
+for(let i=0;i<10;i++){
+ let root=panels[i]
+ if(groups[i].length){photo(i);root.querySelector('.portrait').onclick=()=>current===i?show(i):go(i)}
+ root.querySelectorAll('.switch button').forEach((b,k)=>b.onclick=()=>photo(i,k?1:-1))
+ for(const q of ['#links','#marks'])$(q).children[i].onclick=()=>go(i)
+}
+$('#menu').onclick=()=>menuBox.showModal()
+$$('dialog').forEach(d=>{d.querySelector('.close').onclick=()=>d.close();d.onclick=e=>{if(e.target===d||e.target.tagName==='IMG')d.close()}})
+$('#guide').onclick=()=>show(-1)
+$('#map').onclick=()=>open('https://uri.amap.com/search?keyword='+encodeURIComponent(address),'_blank','noopener')
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(address);notice('已复制')}catch{prompt('复制地址',address)}}
+$('#seal').onclick=()=>{
+ const reveal=()=>{
+ $('#seal').hidden=$('#forYou').hidden=true;$('#letter').hidden=false
+ if(!reduced)gsap.fromTo('#letter',{opacity:0,rotationX:-78,yPercent:18,transformPerspective:850},{opacity:1,yPercent:0,rotationX:0,duration:.95,ease:'power2.out'})
+}
+ if(reduced){reveal();return}
+ $('#seal').disabled=true
+ gsap.to('#seal,#forYou',{opacity:0,y:-18,stagger:.075,duration:.42,onComplete:reveal})
+}
+$('#cal').innerHTML=[...'日一二三四五六',...Array(5).fill(''),...Array.from({length:31},(_,i)=>i+1)].map(s=>'<span>'+s+'</span>').join('')
+function tick(){let s=Math.max(0,Math.floor((Date.parse('2027-01-17T17:30:00+08:00')-Date.now())/1000));$('#clock').textContent=s?Math.floor(s/86400)+' 天　'+[Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60].map(pad).join(' : '):'海风有信，喜乐相逢'}
+tick();setInterval(tick,1000)
+function notice(s){$('#cue').textContent=s;gsap.killTweensOf('#cue');gsap.set('#cue',{opacity:1});gsap.to('#cue',{opacity:0,delay:2,duration:.5})}
+const start=158.4,finish=219.5
+function play(){if(song.currentTime<start||song.currentTime>=finish-.2)song.currentTime=start;song.volume=0;song.play().catch(()=>notice('请点击右上角播放音乐'))}
+song.onplay=song.onpause=()=>{$('#music').classList.toggle('on',!song.paused);$('#music').ariaLabel=song.paused?'播放音乐':'暂停音乐'}
+setInterval(()=>{if(!song.paused){let t=song.currentTime;if(t>=finish){song.volume=0;song.currentTime=start}else song.volume=.69*clamp(Math.min((t-start)/1.8,(finish-t)/1.9),0,1)}},50)
+$('#music').onclick=()=>song.paused?play():song.pause()
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('#music'))play()},{once:true})
+gsap.registerPlugin(ScrollTrigger)
+const links=$$('#marks button')
+let W,H,R,active=-1,tiltX=0,tiltY=0,motionOn=false,origin=null
+function size(){
+ H=stage.clientHeight;W=stage.clientWidth;R=W/(2*Math.tan(Math.PI/16))
+ stage.style.setProperty('--w',W+'px');stage.style.setProperty('--h',H+'px');stage.style.setProperty('--r',R+'px')
+ render(pos)
+}
+function render(p){
+ pos=p;let near=Math.round(p),f=Math.abs(near-p),speed=Math.sin(f*Math.PI)
+ current=mod(near)
+ stage.dataset.index=current
+ const x=reduced?0:clamp(tiltX,-3,3),y=reduced?0:tiltY
+ stage.style.setProperty('--x',x*6+'px');stage.style.setProperty('--y',y*10+'px')
+ if(active!==current){
+  active=current;$('#prev').textContent=pad(current+1)
+  $('#next').innerHTML=(current===0?'开启我们的故事':current===9?'回到首页':names[current+1])+arrow
+  links.forEach((el,i)=>el.classList.toggle('active',current===i))
+  panels.forEach((el,i)=>{el.inert=i!==current;el.setAttribute('aria-hidden',i!==current)})
+ }
+ for(let i=0;i<10;i++){
+  let diff=mod(p-i+5)-5
+
+  const el=panels[i],distance=Math.abs(diff)
+  const see=reduced?i===current:distance<.65
+  el.style.visibility=see?'visible':'hidden'
+  if(!see)continue
+  let phase=reduced?0:clamp((distance-.10)/.55,0,1)
+  el.style.opacity=1-phase
+  el.style.transform='translate3d(0,'+(-diff*6)+'%,0) scale('+(1+.095*phase)+')'
+  timelines[i].progress(phase)
+  const photo=el.querySelector('.portrait')
+  if(photo)photo.style.translate=x*.86+'px '+y*2+'px'
+ }
+}
+const ornament=(i,html)=>panels[i].querySelector('.pane').insertAdjacentHTML('beforeend',html)
+function still(i,id,text,cls=''){ornament(i,'<button class="print '+cls+'"><img alt="'+text+'" ><i>'+text+'</i></button>');panels[i].querySelector('.'+cls+' img').src=photos[id];panels[i].querySelector('.print.'+(cls||'x')).onclick=()=>{viewer.querySelector('img').src=photos[id];viewIndex=-1;$('#vbar').innerHTML='';viewer.showModal()}}
+still(1,22,'Our Story','kiss')
+still(2,23,'With love','leftpic')
+still(2,13,'The two of us','rightpic')
+still(4,17,'Sea & Light','veilprint')
+still(8,19,'Together','redprint')
+ornament(4,'<button class="mapprint" aria-label="查看地址图"><img src="assets/map.jpg" alt="富宅村位置"></button>')
+$('.mapprint').onclick=()=>show(-1)
+still(3,23,'JAN 2027','dateprint')
+still(5,14,'With love','letterprint')
+
+
+const sub=['','', '婚礼影像','良辰有约','婚礼地点','诚挚邀请','','']
+panels.forEach((el,i)=>{
+ if(sub[i])ornament(i,'<div class="sub">'+sub[i]+'</div>')
+ ornament(i,'<div class="folio"><span>H &amp; W</span><span>JANUARY　17　2027</span></div>')
+})
+const timelines=panels.map((el,i)=>{
+ const tl=gsap.timeline({paused:true}),title=el.querySelector('h1,h2')
+ tl.fromTo(el.querySelector('article'),{opacity:1,y:0},{opacity:0,y:17,duration:1},0)
+ if(title)tl.fromTo(title,{y:0},{y:-14,duration:1},0)
+ let pic=el.querySelector('.portrait')
+ if(pic)tl.fromTo(pic,{y:0},{y:i%2?-20:18,duration:1},0)
+ const paper=el.querySelectorAll('.print,.mapprint,.bow,.pearls,.day,.script')
+ if(paper.length)tl.fromTo(paper,{opacity:1,y:0},{opacity:0,y:i%2?33:-27,duration:.68,stagger:{amount:.28,from:'end'},ease:'power2.in'},0)
+ if(el.classList.contains('note'))tl.fromTo(el.querySelector('.sheetpage'),{rotationY:0,transformPerspective:900,transformOrigin:i===6?'left center':'right center'},{rotationY:i===6?-26:26,duration:1},0)
+ return tl
+})
+function go(index){
+ clearTimeout(snap);menuBox.close()
+ let delta=mod(index-pos+5)-5
+ if(Math.abs(delta)>1.1){
+ if(jump)jump.kill()
+ jump=null
+ const target=mod(index)
+ render(target);scrollTo(0,target*stride())
+ if(!reduced)gsap.fromTo('#lens',{opacity:.15,scale:1.045},{opacity:1,scale:1,duration:.85,overwrite:true})
+ return
+}
+ let last=pos+delta
+ if(jump)jump.kill()
+ const cam={n:pos}
+ jump=gsap.to(cam,{n:last,duration:reduced?0:Math.min(2.1,.46+Math.abs(delta)*.79),ease:'power2.inOut',onUpdate:()=>render(cam.n),onComplete:()=>{jump=null;const p=mod(Math.round(last));render(p);scrollTo(0,p*stride())}})
+}
+for(const q of ['#next','#right','#ahead'])$(q).onclick=()=>go(current+1)
+for(const q of ['#prev','#left'])$(q).onclick=()=>go(current-1)
+$('#right').innerHTML=$('#left').innerHTML=arrow
+const stride=()=>(document.body.offsetHeight-innerHeight)/9
+size()
+addEventListener('resize',size)
+let snap
+ScrollTrigger.create({start:0,end:'max',onUpdate:s=>{
+ if(!$("#entry").hidden){scrollTo(0,0);return}if(jump||drag||Math.abs(pos-s.progress*9)<.001)return
+ render(s.progress*9);clearTimeout(snap);if(Math.abs(pos-current)<.002)return;snap=setTimeout(()=>{if(!jump&&!drag)go(current)},190)
+}})
+let blockClick=false
+stage.addEventListener('click',e=>{if(blockClick){e.preventDefault();e.stopImmediatePropagation()}},true)
+stage.addEventListener('pointerdown',e=>{
+ blockClick=false
+ if(e.target.closest('header,footer,.side,button:not(.portrait)'))return
+ clearTimeout(snap);if(jump){jump.kill();jump=null}
+ drag={x:e.clientX,y:e.clientY,n:pos,id:e.pointerId,gallery:!!e.target.closest('.gallery .portrait')}
+})
+addEventListener('pointermove',e=>{
+ if(!drag||drag.id!==e.pointerId){
+ if(!drag&&!motionOn&&e.pointerType==='mouse'&&!reduced){tiltX=(e.clientX/innerWidth-.5)*1.8;tiltY=(.5-e.clientY/innerHeight)*.84;render(pos)}
+ return}
+ let x=drag.x-e.clientX,y=drag.y-e.clientY
+ if(!blockClick&&Math.hypot(x,y)<7)return
+ blockClick=true
+ if(!drag.axis)drag.axis=Math.abs(x)>=Math.abs(y)?'x':'y'
+ if(drag.gallery&&drag.axis==='x')return
+ render(drag.n+(drag.axis==='x'?x/Math.min(W*1.7,innerWidth*1.18):y/(innerHeight*.89)))
+})
+function release(e){
+ if(!drag||drag.id!==e.pointerId)return
+ let d=drag;drag=null
+ if(!blockClick)return
+ if(d.gallery&&d.axis==='x'){photo(2,d.x>e.clientX?1:-1);return}
+ const moved=pos-d.n,amt=Math.abs(moved)
+ go(amt>.115&&amt<.78?Math.round(d.n)+Math.sign(moved):Math.round(pos))
+}
+addEventListener('pointerup',release);addEventListener('pointercancel',release)
+addEventListener('keydown',e=>{
+ if(menuBox.open||$('#reply').open||!$('#entry').hidden)return
+ if(viewer.open){if(viewIndex>=0&&e.key.startsWith('Arrow'))show(viewIndex,e.key==='ArrowRight'?1:-1);return}
+ if(['ArrowRight','ArrowLeft','ArrowDown','ArrowUp','Home','End'].includes(e.key)){
+ e.preventDefault();go(e.key==='Home'?0:e.key==='End'?9:current+(/Right|Down/.test(e.key)?1:-1))}
+})
+function orient(e){
+ if(!motionOn||e.gamma==null)return
+ if(!origin)origin={a:e.gamma,b:e.beta}
+ tiltX+=.13*(clamp((e.gamma-origin.a)*.24,-9,9)-tiltX)
+ tiltY+=.12*(clamp((e.beta-origin.b)*.08,-.48,.48)-tiltY)
+ render(pos)
+}
+$('#motion').onclick=async()=>{
+ if(!('DeviceOrientationEvent'in window)||!isSecureContext){notice('左右滑动翻页');return}
+ try{
+ if(!motionOn&&DeviceOrientationEvent.requestPermission&&await DeviceOrientationEvent.requestPermission()!=='granted')throw Error()
+ motionOn=!motionOn;origin=null;tiltX=tiltY=0;render(pos)
+ window[motionOn?'addEventListener':'removeEventListener']('deviceorientation',orient)
+ $('#motion').classList.toggle('on',motionOn);notice(motionOn?'轻转手机　·　左右滑动换章':'已关闭体感')
+ }catch{notice('左右滑动翻页')}
+}
+let vx
+viewer.ontouchstart=e=>vx=e.touches[0].clientX
+viewer.ontouchend=e=>{let dx=vx-e.changedTouches[0].clientX;if(Math.abs(dx)>40&&viewIndex>=0)show(viewIndex,Math.sign(dx))}
+const entry=$('#entry'),reply=$('#reply'),form=$('#guest'),statusText=$('#status')
+stage.inert=true
+history.scrollRestoration='manual';scrollTo(0,0)
+entry.onclick=()=>{
+ if(entry.disabled)return
+ entry.disabled=true
+ const done=()=>{entry.hidden=true;stage.inert=false}
+ if(reduced){done();return}
+ gsap.timeline({onComplete:done}).to('#entry strong,#entry small,#entry span,#entry b',{opacity:0,duration:.45},0)
+ .to('#entry img',{scale:1.68,transformOrigin:'50% 48%',ease:'power2.inOut',duration:1.95},0)
+ .to(entry,{opacity:0,duration:.88},1.11)
+ .fromTo('.hero h1,.hero .tag,.hero .caption',{y:15,opacity:0},{opacity:1,y:0,stagger:.19,duration:.94},1.27)
+}
+const guestKey='btt-2027-01-17'
+const att=form.elements.attend,num=form.elements.people
+function toggleCount(){num.disabled=att.selectedIndex!==0;num.parentElement.hidden=num.disabled;form.elements.wish.required=att.selectedIndex===3}
+try{let data=JSON.parse(localStorage.getItem(guestKey)||'{}');for(const k of ['guest','attend','people','wish'])if(data[k])form.elements[k].value=data[k]}catch{}
+att.onchange=toggleCount;toggleCount()
+function respond(){menuBox.close();reply.showModal()}
+$('#replyLink').onclick=respond
+let rsvp=document.createElement('button');rsvp.innerHTML='<b>+</b>赴宴与祝福<i>Réponse</i>';rsvp.onclick=respond;$('#links').append(rsvp)
+function saveGuest(){
+ if(!form.reportValidity())return
+ let v=Object.fromEntries(new FormData(form))
+ if(!v.guest.trim()||(att.selectedIndex===3&&!v.wish.trim())){statusText.textContent='请填写姓名和必要内容';return}
+ try{localStorage.setItem(guestKey,JSON.stringify(v));statusText.textContent='已在本机保存，尚未发送。'}catch{statusText.textContent='此设备无法保存，可复制后发送。'}
+ return ['韩旭畴 & 吴小燕　2027.01.17',v.guest,v.attend+(v.people?' · '+v.people+' 人':''),v.wish].filter(Boolean).join('\n')
+}
+$('#reply .store').onclick=saveGuest
+form.oninput=()=>statusText.textContent="请保存本次更改，或分享给新人。";form.onsubmit=async e=>{
+ e.preventDefault();let text=saveGuest();if(!text)return
+ if(navigator.share){try{await navigator.share({text});return}catch(err){if(err.name==='AbortError')return}}
+ try{await navigator.clipboard.writeText(text);statusText.textContent='已复制，请粘贴发送给新人。'}catch{prompt('请复制并发送给新人',text)}
+}
+entry.onpointermove=e=>{if(!reduced&&!entry.disabled&&e.pointerType==='mouse')gsap.to('#entry img',{scale:1.035,x:(.5-e.clientX/innerWidth)*8,y:(.5-e.clientY/innerHeight)*8,duration:.8,overwrite:'auto'})}
+</script></body></html>
