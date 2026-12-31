@@ -591,7 +591,7 @@ $('#cal').innerHTML=[...'日一二三四五六',...Array(5).fill(''),...Array.fr
 function tick(){let s=Math.max(0,Math.floor((Date.parse('2027-01-17T17:30:00+08:00')-Date.now())/1000));$('#clock').textContent=s?Math.floor(s/86400)+' 天　'+[Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60].map(pad).join(' : '):'海风有信，喜乐相逢'}
 tick();setInterval(tick,1000)
 function notice(s){$('#cue').textContent=s;gsap.killTweensOf('#cue');gsap.set('#cue',{opacity:1});gsap.to('#cue',{opacity:0,delay:2,duration:.5})}
-const start=158.4,finish=219.5
+const start=0,finish=9999
 function play(){if(song.currentTime<start||song.currentTime>=finish-.2)song.currentTime=start;song.volume=0;song.play().catch(()=>notice('请点击右上角播放音乐'))}
 song.onplay=song.onpause=()=>{$('#music').classList.toggle('on',!song.paused);$('#music').ariaLabel=song.paused?'播放音乐':'暂停音乐'}
 setInterval(()=>{if(!song.paused){let t=song.currentTime;if(t>=finish){song.volume=0;song.currentTime=start}else song.volume=.69*clamp(Math.min((t-start)/1.8,(finish-t)/1.9),0,1)}},50)
