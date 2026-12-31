@@ -493,7 +493,7 @@ footer{bottom:.6%}
 </main>
 <dialog id="directory"><button class="close" aria-label="关闭">×</button><div class="mark">H<i>W</i></div><div id="links"></div><p>左右滑动翻页　·　点照片放大</p></dialog>
 <dialog id="viewer"><button class="close" aria-label="关闭">×</button><img alt="婚礼影像"><div id="vbar"></div></dialog>
-<audio id="bgm" preload="auto" src="assets/audio/exchange-of-life.m4a"></audio>
+<audio id="bgm" preload="auto" autoplay src="assets/audio/exchange-of-life.m4a"></audio>
 <script src="assets/js/gsap.min.js"></script><script src="assets/js/ScrollTrigger.min.js"></script>
 <script>
 const photos=[
@@ -597,6 +597,7 @@ song.onplay=song.onpause=()=>{$('#music').classList.toggle('on',!song.paused);$(
 setInterval(()=>{if(!song.paused){let t=song.currentTime;if(t>=finish){song.volume=0;song.currentTime=start}else song.volume=.69*clamp(Math.min((t-start)/1.8,(finish-t)/1.9),0,1)}},50)
 $('#music').onclick=()=>song.paused?play():song.pause()
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#music'))play()},{once:true})
+play();document.addEventListener('WeixinJSBridgeReady',play,false);if(window.WeixinJSBridge)play();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&song.paused)play()})
 gsap.registerPlugin(ScrollTrigger)
 const links=$$('#marks button')
 let W,H,R,active=-1,tiltX=0,tiltY=0,motionOn=false,origin=null
