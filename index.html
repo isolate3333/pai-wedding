@@ -597,7 +597,7 @@ song.onplay=song.onpause=()=>{$('#music').classList.toggle('on',!song.paused);$(
 setInterval(()=>{if(!song.paused){let t=song.currentTime;if(t>=finish){song.volume=0;song.currentTime=start}else song.volume=.69*clamp(Math.min((t-start)/1.8,(finish-t)/1.9),0,1)}},50)
 $('#music').onclick=()=>song.paused?play():song.pause()
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#music'))play()},{once:true})
-play();document.addEventListener('WeixinJSBridgeReady',play,false);if(window.WeixinJSBridge)play();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&song.paused)play()})
+song.load();play();let tries=0;let timer=setInterval(()=>{if(!song.paused||++tries>20)clearInterval(timer);else play()},500);document.addEventListener('WeixinJSBridgeReady',()=>{play();setTimeout(play,300)},false);['touchstart','click','scroll'].forEach(ev=>document.addEventListener(ev,play,{once:true,passive:true}));document.addEventListener('visibilitychange',()=>{if(!document.hidden&&song.paused)play()})
 gsap.registerPlugin(ScrollTrigger)
 const links=$$('#marks button')
 let W,H,R,active=-1,tiltX=0,tiltY=0,motionOn=false,origin=null
